@@ -1,10 +1,14 @@
 # Machine Learning-Driven Gas Sensor Analysis for Ammonia Detection
+# Physics-Informed ML for Ammonia Gas Sensing
 
-I developed a data processing and machine learning pipeline in Julia to analyze experimental data from a gas sensor (Device 12) exposed to different concentrations of Ammonia (NH₃). 
+A Julia pipeline for automated electrical feature extraction, Langmuir adsorption fitting, and supervised machine learning to predict ammonia ($\text{NH}_3$) concentrations from FET-based gas sensor $I\text{–}V$ characteristics.
 
-### Key Features
-* **Data Ingestion & Cleaning:** Automatically scans directories for Excel files, extracts gas concentration metadata (ppm) from filenames using regex, and standardizes numeric formatting.
-* **Feature Engineering:** Extracts a matrix of 11 physical features per sample. Includes a custom function (`linear_intercept`) that performs localized linear regression around the point of maximum transconductance to accurately extract the sensor's threshold voltage ($V_{th}$).
-* **Advanced Analytics:** Structures the extracted feature matrix to feed unsupervised learning models (`Clustering.jl`) and predictive models (`DecisionTree.jl`) to classify gas exposure levels.
+## Pipeline Overview
+1. **Signal Processing & Feature Extraction:** Automated parsing of transfer characteristics ($I_{\text{ds}}$ vs. $V_{\text{gs}}$) to extract key physical descriptors: $I_{\text{on}}$, $I_{\text{off}}$, threshold voltage ($V_{\text{th}}$), transconductance ($g_m$), Subthreshold Swing ($SS$), and carrier mobility ($\mu$).
+2. **Physics-Based Langmuir Fitting:** Non-linear least squares (`LsqFit.jl`) fitting of surface coverage isotherms to estimate adsorption equilibrium constants ($K$) and saturation current ($I_{\max}$).
+3. **Operative Region Clustering:** Unsupervised $k$-means clustering to segment device operating regimes.
+4. **Supervised ML & LOCO Validation:** Concentration prediction ($\text{ppm}$) comparing Random Forest (`DecisionTree.jl`) and Linear Regression (`GLM.jl`) using **Leave-One-Concentration-Out (LOCO)** cross-validation alongside repeated 80/20 splits.
 
-This tool replaces manual curve-fitting with an automated, reproducible machine learning pipeline.
+## Dependencies
+- **Julia** (v1.9+)
+- Packages: `DataFrames`, `CSV`, `XLSX`, `Plots`, `LsqFit`, `Clustering`, `Statistics`, `DecisionTree`, `Random`, `GLM`, `StatsModels`
