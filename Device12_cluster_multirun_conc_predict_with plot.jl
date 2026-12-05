@@ -303,9 +303,9 @@ function extract_features(file_path; is_training::Bool = true)
     SS = median(abs.(SS_local))
 
     # 6. EFFECTIVE MOBILITY INDEX (proxy feature in V^-1, scalata di 10^4)
-    # Nota dimensionale: Cox_proxy = |I_max_fit| / max|Vgs| ha unità [A/V] (non F/m^2),
-    # pertanto mu = gm_max * L / (W * Cox_proxy * Vds) ha dimensioni di [V^-1].
-    # Il fattore 1e4 è un puro riscalamento numerico per coerenza con il training.
+    # Dimensional note : Cox_proxy = |I_max_fit| / max|Vgs| has units [A/V] (non F/m^2),
+    # therefore mu = gm_max * L / (W * Cox_proxy * Vds) units are [V^-1].
+    # numerical re-escalation 1e4- need to grant coherence with SML code
     W = 100e-6
     L = 10e-6
 
@@ -347,7 +347,7 @@ function extract_features(file_path; is_training::Bool = true)
 end
 
 # ============================================================
-# HELPER: STIMA DISPERSIONE RANDOM FOREST (200 ALBERI)
+# HELPER: DISPERSION RANDOM FOREST (200 TREES) ESTIMATE
 # ============================================================
 
 function predict_rf_with_dispersion(model_rf, feat_row::Matrix{Float64})
@@ -369,7 +369,7 @@ function predict_rf_with_dispersion(model_rf, feat_row::Matrix{Float64})
 end
 
 # ============================================================
-# HELPER: SENSIBILITÀ BOOTSTRAP PER LINEAR REGRESSION (DIAGNOSTICA)
+# HELPER: LINEAR REGRESSION BOOTSTRAP SENSITIVITY
 # ============================================================
 
 function predict_lin_bootstrap_sensitivity(X_train::Matrix{Float64}, y_train::Vector{Float64}, feat_row::Matrix{Float64}; n_boot::Int = 500)
@@ -404,7 +404,7 @@ function predict_lin_bootstrap_sensitivity(X_train::Matrix{Float64}, y_train::Ve
 end
 
 # ============================================================
-# HELPER: CONTROLLO ESTRAPOLAZIONE RISPETTO AL TRAINING
+# HELPER: CHECK EXTRAPOLATION VS TRAINING
 # ============================================================
 
 function check_extrapolation(X_train::Matrix{Float64}, feat::Vector{Float64})
@@ -423,7 +423,7 @@ function check_extrapolation(X_train::Matrix{Float64}, feat::Vector{Float64})
 end
 
 # ============================================================
-# HELPER: GENERAZIONE FIGURA 3.6 (COMPARISON & DISPERSION PLOT)
+# FIG 3.6 (COMPARISON & DISPERSION PLOT)
 # ============================================================
 
 function plot_prediction_comparison(
